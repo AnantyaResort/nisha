@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Welcome Page</title>
+  <style>
+    /* Base Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top, #87ceeb, #ffffff);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Moving Cloud */
+    .cloud {
+      position: absolute;
+      top: 50px;
+      width: 120px;
+      height: 60px;
+      background:rgb(253, 220, 225);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: moveCloud 20s linear infinite;
+    }
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background:rgb(253, 220, 225);
+      border-radius: 50%;
+    }
+    .cloud::before {
+      width: 80px;
+      height: 80px;
+      left: -40px;
+      top: -20px;
+    }
+    .cloud::after {
+      width: 100px;
+      height: 100px;
+      left: 40px;
+      top: -30px;
+    }
+
+    @keyframes moveCloud {
+      0%   { left: -150px; }
+      100% { left: 110%; }
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #333;
+      animation: fadeInDown 2s ease-in-out forwards;
+    }
+
+    .message {
+      font-size: 1.5em;
+      margin: 20px 0;
+      color: #444;
+      animation: bounce 2s infinite;
+    }
+
+    .glow-button {
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      border-radius: 8px;
+      animation: blink 1s infinite, glow 2s infinite;
+      transition: transform 0.3s;
+    }
+
+    .glow-button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      0%   { opacity: 0; transform: translateY(-50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.5; }
+    }
+
+    @keyframes glow {
+      0%   { box-shadow: 0 0 5px #007bff; }
+      50%  { box-shadow: 0 0 20px #00f, 0 0 40px #007bff; }
+      100% { box-shadow: 0 0 5px #007bff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving clouds -->
+  <div class="cloud" style="top: 60px; animation-delay: 0s;"></div>
+  <div class="cloud" style="top: 100px; animation-delay: 5s;"></div>
+  <div class="cloud" style="top: 140px; animation-delay: 10s;"></div>
+
+  <h1>Welcome to My Animated Page</h1>
+  <div class="message">Enjoy the motion magic 🎉</div>
+  <button class="glow-button" onclick="fun()">Click Me</button>
+<script>
+  function fun(){
+    alert('Thanks for clicking!');
+  }
+</script>
+</body>
+</html>
